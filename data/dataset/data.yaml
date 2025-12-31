@@ -1,0 +1,19 @@
+# Configuration YOLO pour dataset de plans architecturaux
+
+# Chemin vers les données
+path: data/dataset
+train: train/images
+val: val/images
+test: test/images
+
+# Classes
+names:
+  0: wall
+  1: door
+  2: window
+  3: column
+  4: stairs
+
+# Nombre de classes
+nc: 5
+

@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+.env
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Data
+data/raw/*
+data/processed/*
+data/synthetic/*
+data/dataset/*
+!data/dataset/.gitkeep
+!data/dataset/data.yaml
+
+# Models
+models/*.pt
+models/*.onnx
+!models/.gitkeep
+
+# Output
+output/
+temp/
+*.log
+logs/
+
+# Environment
+.env
+.env.local
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+docker-compose.override.yml
+
+# Snowflake
+snowflake_credentials.json
+

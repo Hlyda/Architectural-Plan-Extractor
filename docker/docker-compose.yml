@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  # YOLO Server pour Active Learning
+  yolo-server:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.yolo
+    container_name: yolo-server
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../models:/app/models
+      - ../data:/app/data
+    environment:
+      - YOLO_MODEL_PATH=/app/models/detection/best.pt
+      - YOLO_CONFIDENCE_THRESHOLD=0.25
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
+
+  # Label Studio
+  label-studio:
+    image: heartexlabs/label-studio:latest
+    container_name: label-studio
+    ports:
+      - "8080:8080"
+    volumes:
+      - label-studio-data:/label-studio/data
+      - ../data:/label-studio/data/upload
+    environment:
+      - LABEL_STUDIO_LOCAL_FILES_SERVING_ENABLED=true
+      - LABEL_STUDIO_LOCAL_FILES_DOCUMENT_ROOT=/label-studio/data
+    restart: unless-stopped
+
+volumes:
+  label-studio-data:
+
